@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Kannamma❤️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+        .cartoon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        h2 { color: #e91e63; margin-bottom: 20px; }
+        button {
+            background: #e91e63;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            margin: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover { transform: scale(1.05); }
+        #NoThanksBtn { position: absolute; }
+        .hidden { display: none; }
+        .photo { width: 100%; border-radius: 15px; margin: 15px 0; }
+        .caption { color: #555; font-style: italic; margin-bottom: 20px; }
+        input {
+            padding: 10px;
+            width: 70%;
+            border: 2px solid #e91e63;
+            border-radius: 20px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #e91e63;
+            animation: fall 3s linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Step 1: Valentine Question -->
+    <div class="card" id="step1">
+        <div class="cartoon">👫💕</div>
+        <h2>Happy Birthday</h2>
+        <h2>CHINTU</h2>
+        <h2>Try to click NoThanks</h2>
+        <button id="Thank YouBtn">Thank You</button>
+        <button id="NoThanksBtn">NoThanks</button>
+        <p style="font-size:12px; margin-top:15px;">Don't waste your time to follow the No Thanks😜</p>
+    </div>
+
+    <!-- Step 2: After Thank You -->
+    <div class="card hidden" id="step2">
+        <div class="cartoon">🥰💕</div>
+        <h2>Yaaahhh! Successfully Completed 25 Years</h2>
+        <p>I want to show you some special moments of Yours ❤️</p>
+        <button onclick="showPhotos()">See the moments</button>
+    </div>
+
+    <!-- Step 3: Photos Gallery -->
+    <div class="card hidden" id="step3">
+        <div id="photoContainer"></div>
+        <button onclick="nextPhoto()">Next ❤️</button>
+    </div>
+
+    <!-- Step 4: Love Letter -->
+    <div class="card hidden" id="step4">
+        <h2>Hey Handsome❤️</h2>
+        <p>Type <b>"I Love You"</b> to unlock surprise letter</p>
+        <input type="text" id="loveInput" placeholder="Type here...">
+        <br>
+        <button onclick="checkLove()">Submit ❤️</button>
+        <p id="errorMsg" style="color:red; font-size:14px;"></p>
+    </div>
+
+    <!-- Step 5: Final Letter -->
+    <div class="card hidden" id="step5">
+        <div style="font-size:40px;">💌🌹</div>
+        <h2>My Love Letter</h2>
+        <p id="letterText" style="text-align:left; line-height:1.6;"></p>
+    </div>
+
+<script>
+    // Step 1: NoThanks button run away logic
+    const NoThanksBtn = document.getElementById('NoThanksBtn');
+    NoThanksBtn.addEventListener('mouseover', () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        NoThanksBtn.style.left = x + 'px';
+        NoThanksBtn.style.top = y + 'px';
+    });
+
+    document.getElementById('Thank YouBtn').onclick = () => {
+        document.getElementById('step1').classList.add('hidden');
+        document.getElementById('step2').classList.remove('hidden');
+        createConfetti();
+    };
+
+    // Step 2: Confetti
+    function createConfetti() {
+        for(let i=0; i<50; i++) {
+            let conf = document.createElement('div');
+            conf.className = 'confetti';
+            conf.style.left = Math.random()*100 + 'vw';
+            conf.style.background = `hsl(${Math.random()*360},100%,50%)`;
+            conf.style.animationDelay = Math.random()*3 + 's';
+            document.body.appendChild(conf);
+            setTimeout(() => conf.remove(), 3000);
+        }
+    }
+
+    // Step 3: Photos - nee photos links ikkada petuko
+    const photos = [
+        {img: 'https://i.ibb.co/fdFsLWpx/Your-Childhood-Pic.jpg', cap: 'Your Childhood Pic : "Ni childhood pic dorakaledu nanna anduke AI tho chesa" ee pic chusi niku ni memories,Athamma niku ammai dress veyadam,ni innocence ani gurtuku ravali."Happy Birthday Nanna"💕'},
+        {img: 'https://i.ibb.co/fYmwP4W4/Your-College-Days-Pic.jpg', cap: 'Your College Days Pic : "Crazy Friends+unforgettable memories=Perfect Life".Mi college days miku okaka roju okaka memories ye avvochu kani miru chesina allari,happines eppatiki miku special ye."Happy Birthday Nanna"💖'},       
+        {img: 'https://i.ibb.co/DfZYj9C9/Your-Trip-Pic.jpg', cap: 'Your Kerala Trip : "Nuvvu kerala trip baga enjoy chesav anukuntunna nanna" Mi vadina ki saree techav kadha kerala nunchi allane naku kuda tisukoni ravalani korukuntunna nanna. "Happy Birthday Nanna"💕'},
+        {img: 'https://i.ibb.co/TBS0NcYY/Sunset-html.jpg', cap: 'Your Sunset Pic : "Ha Sunset yentha andham gaa untundo nuvvu kuda anthe andam gaa unnav nanna"."Happy Birthday Nanna"🌴'},
+        {img: 'https://i.ibb.co/Cs6nR0wB/My-hero-pic-html.jpg', cap: 'My Hero Pic : "Naa Problems annitiki solution nuvve nanna". "My Hero"."Happy Birthday Nanna" 💖'},
+        {img: 'https://i.ibb.co/Vcj8kR4T/Our-family-pic-html.jpg', cap: 'Our Family Pic :  "Ee pic lo laga andaram yeppudu kalisi melisi undam. "Dasari" Family lo oka member avvali ani korukuntunna nanna".   "HOPE FOR THE BEST"."Happy Birthday Nanna"💕'},
+        {img: 'https://i.ibb.co/hRmfYvSx/Best-Friend-pic-html.jpg', cap: 'Your Best Friend Pic : "Santosham lo navvinche vadu kadu....Badha lo kuda thodu gaa niliche vade nijamina snehithudu.Adi ni life lo "Omkar" anna ani anukuntunna nanna. Anna side nunchi kuda "Happy Birthday Raa Bhaskar" mi friendship yeppudu illane undali". ✨'},
+        {img: 'https://i.ibb.co/LH6HXmv/Your-Gift-html.jpg', cap: 'Your Gifts : "Idi nenu niku iche first gifts nanna avi chala chinnavi kani dani venaka unna naa prema chala peddadi"."Happy Birthday Nanna"❤️'},
+        {img: 'https://i.ibb.co/1G1BDtsz/Happy-Birthday-html.jpg', cap: 'Your Birthday Pic : "Happy Birthday Nannaalluuuu...May all your dreams come true kanna. I LOVE YOU KANNAMMA" 💖'}
+
+    ];
+    let currentPhoto = 0;
+
+    function showPhotos() {
+        document.getElementById('step2').classList.add('hidden');
+        document.getElementById('step3').classList.remove('hidden');
+        showPhoto();
+    }
+
+    function showPhoto() {
+        const container = document.getElementById('photoContainer');
+        container.innerHTML = `
+            <img src="${photos[currentPhoto].img}" class="photo">
+            <p class="caption">${photos[currentPhoto].cap}</p>
+        `;
+    }
+
+    function nextPhoto() {
+        currentPhoto++;
+        if(currentPhoto < photos.length) {
+            showPhoto();
+        } else {
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step4').classList.remove('hidden');
+        }
+    }
+
+    // Step 4: Love letter unlock
+    function checkLove() {
+        const input = document.getElementById('loveInput').value.trim().toLowerCase();
+        if(input === 'i love you') {
+            document.getElementById('step4').classList.add('hidden');
+            document.getElementById('step5').classList.remove('hidden');
+            typeLetter();
+        } else {
+            document.getElementById('errorMsg').innerText = '😜 Nope! Type properly bava!';
+        }
+    }
+
+    // Step 5: Typing effect love letter
+    function typeLetter() {
+        const text = `Oyyy Nanna.......,
+                         Happy Birthday Kanna. Illanti birthdays inka chala jarupukovalani korukunna nanna.
+                         Ee 25 years lo studies,family,job vitilo chala up and downs chusi untav,kani ee year nunchi antha manche jaragalani anukuntunna.
+                         Nee Birthday roju naku okati chepalani undi--nuvvu naku chala important person vi nenu naa prema ni saringa express cheyalekapoyina,nuvvu matram naku chala special nanna.
+                         Nenu yeppudu nitho ne unta ni chey pattukoni.
+                         Once again Happy Birthday Kannamma.
+                         Always Be Happy.
+                         Yeppudu ni manchi korukune ni Pilla "MADHAVI (Nanna)" I LOVE YOU NANNAALLLUUUUUUUUUUUUU❤️`;
+        let i = 0;
+        const speed = 40;
+        function typing() {
+            if (i < text.length) {
+                document.getElementById('letterText').innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typing, speed);
+            }
+        }
+        typing();
+    }
+</script>
+</body>
+</html>
